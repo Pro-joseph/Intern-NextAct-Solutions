@@ -2,23 +2,6 @@
 
 > Présentation technique de mon travail sur **RestoManager**, une application de gestion de restauration avec frontend Flutter et backend Spring Boot.
 
-## Sommaire
-
-- [Présentation](#présentation)
-- [Responsabilités principales](#responsabilités-principales)
-- [Architecture technique](#architecture-technique)
-- [Module Caisse](#module-caisse)
-- [Module Livreur](#module-livreur)
-- [Cartographie, GPS et itinéraires](#cartographie-gps-et-itinéraires)
-- [Intégration API Flutter / Spring Boot](#intégration-api-flutter--spring-boot)
-- [Synchronisation hors ligne](#synchronisation-hors-ligne)
-- [Communication temps réel](#communication-temps-réel)
-- [Sécurité](#sécurité)
-- [Tests](#tests)
-- [Structure des fichiers concernés](#structure-des-fichiers-concernés)
-- [Captures d’écran](#captures-décran)
-- [Résultats](#résultats)
-- [Expérience complémentaire](#expérience-complémentaire)
 
 ## Présentation
 
@@ -79,14 +62,6 @@ Database
 - Consultation de l'historique des sessions.
 - Clôture avec saisie du montant réel, calcul de l'écart et motif éventuel.
 - Blocage des opérations de vente lorsqu'aucune session de caisse n'est ouverte.
-
-**Écrans principaux :**
-
-- `/caisse`
-- `/caisse/cloture`
-- `/caisse/historique`
-- `/caisse/paiement`
-- `/caisse/validations`
 
 ### Facturation et encaissement
 
@@ -196,19 +171,11 @@ Les actions intégrées comprennent :
 - Actualisation automatique toutes les 15 secondes dans le frontend actuel.
 - Envoi de la position au backend :
 
-```http
-POST /api/v1/livraisons/{id}/position
-```
-
 Le backend conserve la latitude, la longitude et l'estimation restante, puis vérifie que la livraison appartient au livreur authentifié.
 
 ### Calcul d'itinéraire et estimation
 
 Le frontend demande au backend la route et l'estimation du trajet :
-
-```http
-GET /api/v1/livraisons/{id}/route?lat={latitude}&lng={longitude}
-```
 
 Le comportement dépend de l'étape de livraison :
 
@@ -251,14 +218,6 @@ Les tâches réalisées comprenaient le raccordement des appels Flutter aux rout
 - Envoi des coordonnées GPS au backend.
 - Connexion des actions accepter, récupérer, livrer et signaler un échec aux endpoints REST correspondants.
 
-## Synchronisation hors ligne
-
-Le backend met à disposition un endpoint de synchronisation par lots :
-
-```http
-POST /api/v1/sync/batch
-```
-
 Il prend notamment en charge les opérations de paiement de facture caisse et les transitions de livraison.
 
 Principes de fonctionnement :
@@ -284,8 +243,6 @@ LIVRAISON_LIVRER
 LIVRAISON_ECHEC
 ```
 
-> **Périmètre frontend :** le code Flutter actuellement inspecté pour la caisse et le livreur utilise principalement les endpoints REST directs. L'endpoint `/api/v1/sync/batch` est disponible côté backend, mais aucun appel à cet endpoint n'a été repéré dans le frontend inspecté.
-
 ## Communication temps réel
 
 ### Backend — WebSocket / STOMP
@@ -294,14 +251,6 @@ LIVRAISON_ECHEC
 - Authentification des connexions à l'aide du JWT transmis dans l'en-tête STOMP.
 - Autorisation des abonnements selon les rôles.
 - Publication des événements sur les destinations suivantes :
-
-```text
-/topic/kitchen
-/topic/service
-/topic/validations
-/topic/courier-missions
-/user/queue/realtime
-```
 
 Des événements privés sont également envoyés au client propriétaire d'une commande. Les positions de livraison sont transmises uniquement à l'utilisateur concerné.
 
