@@ -317,16 +317,6 @@ La couverture de tests comprend notamment :
 - mise à jour temps réel des missions ;
 - affichage de la carte Flutter.
 
-**Emplacements de tests mentionnés dans le projet :**
-
-```text
-frontend/test/
-frontend/test/features/livreur/
-backend/src/test/java/com/pos/restauration/controller/caisse/
-backend/src/test/java/com/pos/restauration/service/livraison/
-RealtimeStompAuthInterceptorTest.java
-```
-
 ### Liste des missions
 
 <img width="1917" height="970" alt="Screenshot 2026-12-08 221845" src="https://github.com/user-attachments/assets/d2474ea1-a54c-459a-a35a-a31432b42275" />
