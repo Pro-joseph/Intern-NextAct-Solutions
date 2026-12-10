@@ -129,18 +129,6 @@ Les règles métier prises en compte comprennent notamment :
 - Ajout du montant confirmé au total des espèces de la caisse.
 - Conservation d'un solde en attente en cas d'écart.
 
-**Endpoints principaux :**
-
-```http
-/api/v1/caisse/sessions
-/api/v1/caisse/factures
-/api/v1/caisse/parts
-/api/v1/caisse/validations
-/api/v1/caisse/visites-ouvertes
-/api/v1/caisse/livraisons/especes/en-attente
-/api/v1/caisse/livraisons/especes/{paiementId}/remise
-```
-
 ## Module Livreur
 
 ### Disponibilité et missions
@@ -390,78 +378,34 @@ backend/src/test/java/com/pos/restauration/service/livraison/
 RealtimeStompAuthInterceptorTest.java
 ```
 
-## Structure des fichiers concernés
-
-### Backend
-
-```text
-backend/src/main/java/com/pos/restauration/
-├── controller/caisse/
-├── service/caisse/
-├── LivraisonController.java
-├── LivraisonService.java
-├── RealtimeWebSocketConfig.java
-├── RealtimeStompAuthInterceptor.java
-├── RealtimeNotificationService.java
-├── LivraisonRouteService.java
-└── RoutingService.java
-```
-
-### Frontend
-
-```text
-frontend/lib/
-├── features/
-│   ├── caisse/
-│   └── livreur/
-│       └── presentation/widgets/route_map.dart
-└── core/network/
-    ├── realtime_client.dart
-    └── realtime_provider.dart
-```
-
-Autres fichiers frontend concernés :
-
-```text
-delivery_route_provider.dart
-livreur_provider.dart
-```
-
-## Captures d’écran
-
-Ajoutez les captures dans un dossier `docs/images/` à la racine du dépôt, puis adaptez les chemins ci-dessous aux noms réels des fichiers.
-
 ### Liste des missions
 
-![Liste des missions du livreur](docs/images/liste-missions.png)
+<img width="1917" height="970" alt="Screenshot 2026-12-08 221845" src="https://github.com/user-attachments/assets/d2474ea1-a54c-459a-a35a-a31432b42275" />
 
 ### Détail d'une mission
 
-![Détail d'une mission](docs/images/detail-mission.png)
-
-### Confirmation de livraison
-
-![Confirmation de livraison](docs/images/confirmation-livraison.png)
+<img width="1916" height="916" alt="Screenshot 2026-12-08 221901" src="https://github.com/user-attachments/assets/7ab1862b-7c4d-4331-86e5-f132690d0d59" />
 
 ### Carte du livreur
 
-![Carte du livreur](docs/images/carte-livreur.png)
+<img width="913" height="913" alt="Screenshot 2026-12-08 221927" src="https://github.com/user-attachments/assets/11a613c3-ae71-4f2d-b22f-f5c4d75d4807" />
 
 ### Carte du client
 
-![Carte du client](docs/images/carte-client.png)
+<img width="817" height="918" alt="Screenshot 2026-12-08 221634" src="https://github.com/user-attachments/assets/7af86e68-92bc-461f-a6f0-324be89c119e" />
 
 ### Navigation et itinéraire
 
-![Carte de navigation](docs/images/carte-navigation.png)
+<img width="913" height="913" alt="Screenshot 2026-12-08 221927" src="https://github.com/user-attachments/assets/95294b7f-1a8f-413d-9501-84ea1efe22e3" />
 
 ### Estimation du temps et position GPS
 
-![Estimation du temps et position GPS](docs/images/eta-position-gps.png)
+<img width="916" height="916" alt="Screenshot 2026-12-08 222014" src="https://github.com/user-attachments/assets/80be8676-dae1-41e3-a9fc-b69470049143" />
 
 ### Mise à jour en temps réel
 
-![Mise à jour en temps réel](docs/images/temps-reel.png)
+<img width="1915" height="1020" alt="Screenshot 2026-12-08 223346" src="https://github.com/user-attachments/assets/deb8ebe3-ece8-4c04-b36d-6a9aada86e1b" />
+
 
 ## Résultats
 
